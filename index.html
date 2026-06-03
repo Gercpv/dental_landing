@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DentaLux — Стоматологическая клиника</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --white: #FFFFFF;
+  --off: #F8F7F4;
+  --off2: #F0EEE9;
+  --border: #E5E2DA;
+  --border2: #D0CCC3;
+  --text: #1A1916;
+  --muted: #7A7670;
+  --muted2: #B0ACA5;
+  --blue: #1B4FD8;
+  --blue-light: #EEF2FD;
+  --blue-mid: #4A72E8;
+  --teal: #0D9488;
+  --teal-light: #EDFAF8;
+}
+body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--text); }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 4rem;
+  background: rgba(255,255,255,0.97);
+  border-bottom: 1px solid var(--border);
+}
+.logo { display: flex; align-items: center; gap: 0.6rem; }
+.logo-icon { width: 32px; height: 32px; background: var(--blue); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+.logo-text { font-size: 1.05rem; font-weight: 600; color: var(--text); }
+.logo-text span { color: var(--blue); }
+.nav-links { display: flex; gap: 1.8rem; list-style: none; }
+.nav-links a { font-size: 0.82rem; font-weight: 400; color: var(--muted); text-decoration: none; }
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+.nav-phone { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+.nav-btn { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 600; padding: 0.6rem 1.4rem; background: var(--blue); color: #fff; border: none; cursor: pointer; border-radius: 6px; white-space: nowrap; }
+.burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.burger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; }
+.mobile-menu {
+  display: none; position: fixed; top: 62px; left: 0; right: 0; z-index: 99;
+  background: var(--white); border-bottom: 1px solid var(--border);
+  padding: 1.5rem 1.5rem; flex-direction: column; gap: 0;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-size: 1.1rem; font-weight: 500; color: var(--text); text-decoration: none; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+.mobile-menu .mob-phone { font-size: 1.1rem; font-weight: 700; color: var(--blue); padding: 1rem 0; border-bottom: 1px solid var(--border); }
+.mobile-menu .mob-btn { font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600; padding: 1rem; background: var(--blue); color: #fff; border: none; cursor: pointer; border-radius: 10px; text-align: center; margin-top: 1rem; }
+
+.hero { padding-top: 62px; display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+.hero-left { display: flex; flex-direction: column; justify-content: center; padding: 4rem 3rem 4rem 5rem; background: var(--white); }
+.hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--blue-light); color: var(--blue); font-size: 0.72rem; font-weight: 600; padding: 0.4rem 1rem; border-radius: 100px; margin-bottom: 1.8rem; width: fit-content; }
+.badge-dot { width: 6px; height: 6px; background: var(--blue); border-radius: 50%; }
+.hero-title { font-family: 'DM Serif Display', serif; font-size: 3.8rem; line-height: 1.05; color: var(--text); margin-bottom: 0.5rem; }
+.hero-title span { color: var(--blue); }
+.hero-sub { font-size: 0.92rem; font-weight: 300; color: var(--muted); line-height: 1.8; max-width: 380px; margin-bottom: 2rem; }
+.hero-btns { display: flex; gap: 0.8rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+.btn-blue { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 600; padding: 0.85rem 1.8rem; background: var(--blue); color: #fff; border: none; cursor: pointer; border-radius: 8px; }
+.btn-out { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500; padding: 0.85rem 1.6rem; background: transparent; color: var(--text); border: 1.5px solid var(--border2); cursor: pointer; border-radius: 8px; }
+.hero-trust { display: flex; align-items: center; gap: 1.2rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+.trust-avatars { display: flex; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 600; margin-left: -8px; }
+.avatar:first-child { margin-left: 0; }
+.a1{background:#C7D7F5;color:#1B4FD8;} .a2{background:#C7EEE8;color:#0D9488;} .a3{background:#F5D9C7;color:#C26A20;} .a4{background:#D9C7F5;color:#6A1BC2;}
+.trust-text { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+.trust-text strong { color: var(--text); font-weight: 600; }
+
+.hero-right { background: var(--off); border-left: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem 2rem; gap: 1.2rem; }
+.clinic-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; width: 100%; max-width: 290px; }
+.clinic-header { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+.clinic-icon { width: 40px; height: 40px; background: var(--blue-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.clinic-name { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+.clinic-sub-text { font-size: 0.72rem; color: var(--muted); }
+.clinic-rating { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
+.stars { color: #F59E0B; font-size: 0.85rem; }
+.rating-num { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+.rating-count { font-size: 0.72rem; color: var(--muted); }
+.clinic-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.cstat { background: var(--off); border-radius: 8px; padding: 0.7rem; text-align: center; }
+.cstat-num { font-size: 1.3rem; font-weight: 700; color: var(--blue); }
+.cstat-label { font-size: 0.62rem; color: var(--muted); margin-top: 0.1rem; }
+.feature-pills { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; max-width: 290px; }
+.pill { display: flex; align-items: center; gap: 0.7rem; background: var(--white); border: 1px solid var(--border); border-radius: 100px; padding: 0.6rem 1rem; }
+.pill-check { width: 18px; height: 18px; background: var(--teal); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.55rem; color: #fff; font-weight: 700; }
+.pill-text { font-size: 0.78rem; font-weight: 500; color: var(--text); }
+
+.section { padding: 4.5rem 5rem; border-top: 1px solid var(--border); }
+.section.bg-off { background: var(--off); }
+.sec-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.6rem; display: block; }
+.sec-title { font-family: 'DM Serif Display', serif; font-size: 2.5rem; color: var(--text); margin-bottom: 0.5rem; line-height: 1.1; }
+.sec-title span { color: var(--blue); }
+.sec-sub { font-size: 0.88rem; color: var(--muted); max-width: 480px; line-height: 1.7; margin-bottom: 2.5rem; }
+
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.srv { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.6rem; transition: border-color 0.25s; }
+.srv:hover { border-color: var(--blue-mid); }
+.srv-emoji { font-size: 1.6rem; margin-bottom: 0.8rem; }
+.srv-name { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; }
+.srv-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; }
+.srv-price { font-size: 0.8rem; font-weight: 600; color: var(--blue); }
+
+.doctors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.5rem; }
+.doc-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 1.8rem; text-align: center; }
+.doc-avatar { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 0.8rem; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; }
+.da1{background:var(--blue-light);} .da2{background:var(--teal-light);} .da3{background:#FEF3C7;}
+.doc-name { font-size: 0.92rem; font-weight: 600; color: var(--text); margin-bottom: 0.3rem; }
+.doc-spec { font-size: 0.75rem; color: var(--blue); font-weight: 500; margin-bottom: 0.6rem; }
+.doc-exp { font-size: 0.72rem; color: var(--muted); }
+
+.why-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.why-card { background: var(--off); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; }
+.why-card.accent { background: var(--blue); border-color: var(--blue); }
+.why-icon { font-size: 1.4rem; margin-bottom: 0.7rem; }
+.why-name { font-size: 0.88rem; font-weight: 600; color: var(--text); margin-bottom: 0.3rem; }
+.why-card.accent .why-name { color: #fff; }
+.why-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.6; }
+.why-card.accent .why-desc { color: rgba(255,255,255,0.7); }
+.why-content .sec-title { margin-bottom: 1rem; }
+.why-text { font-size: 0.86rem; color: var(--muted); line-height: 1.85; margin-bottom: 1.5rem; }
+.why-stat { display: flex; gap: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.wstat-num { font-family: 'DM Serif Display', serif; font-size: 2.2rem; color: var(--blue); }
+.wstat-label { font-size: 0.7rem; color: var(--muted); margin-top: 0.2rem; }
+
+.booking { padding: 4.5rem 5rem; background: var(--blue); }
+.booking-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.booking-left .sec-label { color: rgba(255,255,255,0.6); }
+.booking-left .sec-title { color: #fff; margin-bottom: 1rem; }
+.booking-left .sec-title span { color: #A5BFFF; }
+.booking-sub { font-size: 0.88rem; color: rgba(255,255,255,0.7); line-height: 1.75; }
+.booking-form { display: flex; flex-direction: column; gap: 0.8rem; }
+.b-input { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; padding: 0.85rem 1.1rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 8px; outline: none; }
+.b-input::placeholder { color: rgba(255,255,255,0.45); }
+.b-input:focus { border-color: rgba(255,255,255,0.5); }
+.b-select { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; padding: 0.85rem 1.1rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.7); border-radius: 8px; outline: none; cursor: pointer; }
+.b-select option { background: var(--blue); color: #fff; }
+.b-btn { font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 700; padding: 1rem; background: #fff; color: var(--blue); border: none; cursor: pointer; border-radius: 8px; }
+
+footer { background: var(--text); padding: 1.5rem 5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-logo-text { font-size: 0.95rem; font-weight: 600; color: #fff; }
+.footer-logo-text span { color: #6A8FFF; }
+.footer-copy { font-size: 0.7rem; color: var(--muted2); }
+.footer-contact { font-size: 0.78rem; color: var(--muted2); text-align: right; line-height: 1.7; }
+
+@media (max-width: 1024px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links, .nav-phone { display: none; }
+  .burger { display: flex; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 3rem 2rem; }
+  .hero-title { font-size: 3rem; }
+  .hero-right { border-left: none; border-top: 1px solid var(--border); flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .section { padding: 3.5rem 2.5rem; }
+  .booking { padding: 3.5rem 2.5rem; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .doctors-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .booking-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  footer { padding: 1.5rem 2.5rem; }
+}
+
+@media (max-width: 640px) {
+  nav { padding: 1rem 1.2rem; }
+  .nav-btn { display: none; }
+  .mobile-menu { padding: 1rem 1.2rem; top: 58px; }
+  .mobile-menu a { font-size: 1.15rem; padding: 1.1rem 0; }
+  .mobile-menu .mob-phone { font-size: 1.15rem; }
+  .mobile-menu .mob-btn { font-size: 1rem; padding: 1.1rem; }
+
+  .hero-left { padding: 2rem 1.2rem 2.5rem; }
+  .hero-badge { font-size: 0.82rem; padding: 0.5rem 1rem; margin-bottom: 1.5rem; }
+  .hero-title { font-size: 2.6rem; line-height: 1.08; margin-bottom: 1rem; }
+  .hero-sub { font-size: 1rem; line-height: 1.75; max-width: 100%; margin-bottom: 1.8rem; }
+  .hero-btns { flex-direction: column; gap: 0.7rem; margin-bottom: 2rem; }
+  .btn-blue, .btn-out { width: 100%; text-align: center; padding: 1.1rem; font-size: 1rem; border-radius: 10px; }
+  .hero-trust { flex-direction: column; align-items: flex-start; gap: 0.8rem; padding-top: 1.5rem; }
+  .avatar { width: 38px; height: 38px; font-size: 0.78rem; }
+  .trust-text { font-size: 0.92rem; }
+
+  .hero-right { padding: 2rem 1.2rem; flex-direction: column; align-items: stretch; gap: 1rem; }
+  .clinic-card { max-width: 100%; padding: 1.4rem; }
+  .clinic-icon { width: 46px; height: 46px; font-size: 1.3rem; }
+  .clinic-name { font-size: 1.05rem; }
+  .clinic-sub-text { font-size: 0.82rem; }
+  .stars { font-size: 1rem; }
+  .rating-num { font-size: 0.95rem; }
+  .rating-count { font-size: 0.82rem; }
+  .cstat-num { font-size: 1.5rem; }
+  .cstat-label { font-size: 0.72rem; }
+  .feature-pills { max-width: 100%; }
+  .pill { padding: 0.8rem 1.1rem; }
+  .pill-check { width: 22px; height: 22px; font-size: 0.65rem; }
+  .pill-text { font-size: 0.92rem; }
+
+  .section { padding: 2.5rem 1.2rem; }
+  .booking { padding: 2.5rem 1.2rem; }
+  footer { padding: 1.5rem 1.2rem; flex-direction: column; align-items: flex-start; gap: 0.7rem; }
+  .footer-contact { text-align: left; }
+  .footer-logo-text { font-size: 1.05rem; }
+  .footer-copy, .footer-contact { font-size: 0.82rem; }
+
+  .sec-label { font-size: 0.82rem; margin-bottom: 0.5rem; }
+  .sec-title { font-size: 2.2rem; line-height: 1.1; margin-bottom: 0.6rem; }
+  .sec-sub { font-size: 0.95rem; line-height: 1.7; margin-bottom: 2rem; max-width: 100%; }
+
+  .services-grid { grid-template-columns: 1fr; gap: 0.8rem; }
+  .srv { padding: 1.4rem; }
+  .srv-emoji { font-size: 2rem; margin-bottom: 0.7rem; }
+  .srv-name { font-size: 1.05rem; margin-bottom: 0.5rem; }
+  .srv-desc { font-size: 0.9rem; line-height: 1.65; margin-bottom: 0.8rem; }
+  .srv-price { font-size: 0.95rem; }
+
+  .doctors-grid { grid-template-columns: 1fr; gap: 0.8rem; margin-top: 2rem; }
+  .doc-card { display: flex; align-items: center; text-align: left; gap: 1rem; padding: 1.2rem; }
+  .doc-avatar { width: 56px; height: 56px; font-size: 1.4rem; margin: 0; flex-shrink: 0; }
+  .doc-name { font-size: 1rem; }
+  .doc-spec { font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .doc-exp { font-size: 0.82rem; }
+
+  .why-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .why-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .why-card { padding: 1.2rem; }
+  .why-icon { font-size: 1.6rem; }
+  .why-name { font-size: 0.95rem; }
+  .why-desc { font-size: 0.82rem; line-height: 1.55; }
+  .why-content .sec-title { margin-bottom: 0.8rem; }
+  .why-text { font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.2rem; }
+  .why-stat { gap: 1.5rem; padding-top: 1.2rem; }
+  .wstat-num { font-size: 2.4rem; }
+  .wstat-label { font-size: 0.82rem; }
+
+  .booking-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .booking-left .sec-title { font-size: 2.2rem; }
+  .booking-sub { font-size: 0.95rem; line-height: 1.75; }
+  .b-input, .b-select { font-size: 1rem; padding: 1rem 1.1rem; border-radius: 10px; }
+  .b-btn { font-size: 1rem; padding: 1.1rem; border-radius: 10px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🦷</div>
+    <div class="logo-text">Denta<span>Lux</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Услуги</a></li>
+    <li><a href="#">Врачи</a></li>
+    <li><a href="#">Цены</a></li>
+    <li><a href="#">О клинике</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-phone">+7 (495) 000-00-00</span>
+    <button class="nav-btn">Записаться</button>
+    <div class="burger" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu">
+  <a href="#">Услуги</a>
+  <a href="#">Врачи</a>
+  <a href="#">Цены</a>
+  <a href="#">О клинике</a>
+  <span class="mob-phone">+7 (495) 000-00-00</span>
+  <button class="mob-btn">Записаться онлайн</button>
+</div>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-badge"><div class="badge-dot"></div>Стоматологическая клиника · Москва</div>
+    <h1 class="hero-title">Улыбка,<br>которую вы<br><span>заслуживаете</span></h1>
+    <p class="hero-sub">Современная стоматология без боли и страха. Лечение, протезирование и эстетика зубов в одном месте.</p>
+    <div class="hero-btns">
+      <button class="btn-blue">Записаться онлайн</button>
+      <button class="btn-out">Узнать цены</button>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-avatars">
+        <div class="avatar a1">АК</div><div class="avatar a2">МП</div>
+        <div class="avatar a3">ДВ</div><div class="avatar a4">ЕС</div>
+      </div>
+      <div class="trust-text"><strong>1 200+ пациентов</strong> доверяют нам свои улыбки каждый год</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="clinic-card">
+      <div class="clinic-header">
+        <div class="clinic-icon">🦷</div>
+        <div><div class="clinic-name">DentaLux</div><div class="clinic-sub-text">Стоматологическая клиника</div></div>
+      </div>
+      <div class="clinic-rating">
+        <span class="stars">★★★★★</span>
+        <span class="rating-num">4.9</span>
+        <span class="rating-count">· 348 отзывов</span>
+      </div>
+      <div class="clinic-stats">
+        <div class="cstat"><div class="cstat-num">15+</div><div class="cstat-label">Лет работы</div></div>
+        <div class="cstat"><div class="cstat-num">8</div><div class="cstat-label">Врачей</div></div>
+        <div class="cstat"><div class="cstat-num">1200+</div><div class="cstat-label">Пациентов</div></div>
+        <div class="cstat"><div class="cstat-num">100%</div><div class="cstat-label">Гарантия</div></div>
+      </div>
+    </div>
+    <div class="feature-pills">
+      <div class="pill"><div class="pill-check">✓</div><div class="pill-text">Лечение без боли</div></div>
+      <div class="pill"><div class="pill-check">✓</div><div class="pill-text">Запись в день обращения</div></div>
+      <div class="pill"><div class="pill-check">✓</div><div class="pill-text">Гарантия на все виды работ</div></div>
+      <div class="pill"><div class="pill-check">✓</div><div class="pill-text">Рассрочка 0%</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="section bg-off">
+  <span class="sec-label">Наши услуги</span>
+  <h2 class="sec-title">Всё для вашей улыбки</h2>
+  <p class="sec-sub">Полный спектр стоматологических услуг — от профилактики до сложного протезирования.</p>
+  <div class="services-grid">
+    <div class="srv"><div class="srv-emoji">🔬</div><div class="srv-name">Диагностика</div><p class="srv-desc">3D-томография и цифровой снимок. Точная диагностика без лишних процедур.</p><div class="srv-price">от 500 ₽</div></div>
+    <div class="srv"><div class="srv-emoji">💊</div><div class="srv-name">Лечение кариеса</div><p class="srv-desc">Безболезненное лечение под анестезией. Световые и керамические пломбы.</p><div class="srv-price">от 2 500 ₽</div></div>
+    <div class="srv"><div class="srv-emoji">✨</div><div class="srv-name">Отбеливание зубов</div><p class="srv-desc">Профессиональное отбеливание Zoom 4. Результат — до 8 тонов за один визит.</p><div class="srv-price">от 12 000 ₽</div></div>
+    <div class="srv"><div class="srv-emoji">🦷</div><div class="srv-name">Имплантация</div><p class="srv-desc">Швейцарские и корейские импланты. Пожизненная гарантия на конструкцию.</p><div class="srv-price">от 35 000 ₽</div></div>
+    <div class="srv"><div class="srv-emoji">👑</div><div class="srv-name">Виниры и коронки</div><p class="srv-desc">Керамические и циркониевые реставрации. Изготовление за 3–5 дней.</p><div class="srv-price">от 18 000 ₽</div></div>
+    <div class="srv"><div class="srv-emoji">🧹</div><div class="srv-name">Профессиональная чистка</div><p class="srv-desc">УЗ-чистка, Air Flow и полировка. Рекомендуется раз в 6 месяцев.</p><div class="srv-price">от 3 500 ₽</div></div>
+  </div>
+</section>
+
+<section class="section">
+  <span class="sec-label">Наши специалисты</span>
+  <h2 class="sec-title">Врачи, которым можно доверять</h2>
+  <div class="doctors-grid">
+    <div class="doc-card"><div class="doc-avatar da1">👨‍⚕️</div><div><div class="doc-name">Иванов Сергей Петрович</div><div class="doc-spec">Хирург-имплантолог</div><div class="doc-exp">Опыт 14 лет · более 500 имплантаций</div></div></div>
+    <div class="doc-card"><div class="doc-avatar da2">👩‍⚕️</div><div><div class="doc-name">Смирнова Анна Владимировна</div><div class="doc-spec">Ортопед-протезист</div><div class="doc-exp">Опыт 10 лет · эстетика улыбки</div></div></div>
+    <div class="doc-card"><div class="doc-avatar da3">👨‍⚕️</div><div><div class="doc-name">Козлов Дмитрий Игоревич</div><div class="doc-spec">Терапевт-эндодонтист</div><div class="doc-exp">Опыт 8 лет · лечение корневых каналов</div></div></div>
+  </div>
+</section>
+
+<section class="section bg-off">
+  <div class="why-inner">
+    <div class="why-grid">
+      <div class="why-card accent"><div class="why-icon">🏆</div><div class="why-name">Лучшая клиника</div><div class="why-desc">Лауреат премии «Лучшая стоматология Москвы 2023»</div></div>
+      <div class="why-card"><div class="why-icon">💉</div><div class="why-name">Без боли</div><div class="why-desc">Современные анестетики нового поколения</div></div>
+      <div class="why-card"><div class="why-icon">🔬</div><div class="why-name">Оборудование</div><div class="why-desc">Цифровой рентген и 3D-томограф прямо в клинике</div></div>
+      <div class="why-card"><div class="why-icon">💳</div><div class="why-name">Рассрочка 0%</div><div class="why-desc">Оплата частями без переплат и процентов</div></div>
+    </div>
+    <div class="why-content">
+      <span class="sec-label">Почему DentaLux</span>
+      <h2 class="sec-title">15 лет опыта и заботы</h2>
+      <p class="why-text">Мы создали клинику, в которой хочется бывать. Без очередей, без страха, без скрытых доплат. Каждый пациент получает чёткий план лечения и фиксированную стоимость до начала работы.</p>
+      <div class="why-stat">
+        <div><div class="wstat-num">15+</div><div class="wstat-label">Лет на рынке</div></div>
+        <div><div class="wstat-num">4.9★</div><div class="wstat-label">Средний рейтинг</div></div>
+        <div><div class="wstat-num">1200+</div><div class="wstat-label">Пациентов в год</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="booking">
+  <div class="booking-inner">
+    <div class="booking-left">
+      <span class="sec-label">Запись онлайн</span>
+      <h2 class="sec-title">Запишитесь <span>сегодня</span></h2>
+      <p class="booking-sub">Оставьте заявку — администратор перезвонит в течение 15 минут и подберёт удобное время. Первичная консультация бесплатно.</p>
+    </div>
+    <div class="booking-form">
+      <input class="b-input" type="text" placeholder="Ваше имя">
+      <input class="b-input" type="tel" placeholder="+7 (___) ___-__-__">
+      <select class="b-select">
+        <option value="" disabled selected>Выберите услугу</option>
+        <option>Диагностика</option>
+        <option>Лечение кариеса</option>
+        <option>Отбеливание зубов</option>
+        <option>Имплантация</option>
+        <option>Виниры и коронки</option>
+        <option>Профессиональная чистка</option>
+      </select>
+      <button class="b-btn">Записаться на приём →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo-text">Denta<span>Lux</span></div>
+  <div class="footer-copy">© 2025 DentaLux. Лицензия № ЛО-77-01-123456</div>
+  <div class="footer-contact">г. Москва, ул. Тверская, 22<br>+7 (495) 000-00-00</div>
+</footer>
+
+<script>
+  document.querySelectorAll('.mobile-menu a').forEach(link => {
+    link.addEventListener('click', () => document.querySelector('.mobile-menu').classList.remove('open'));
+  });
+</script>
+
+</body>
+</html>
